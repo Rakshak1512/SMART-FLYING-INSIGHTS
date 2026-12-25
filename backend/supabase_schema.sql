@@ -96,3 +96,8 @@ CREATE INDEX IF NOT EXISTS idx_rate_limits_lookup ON reset_rate_limits(scope, sc
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+
+-- Sync identity sequences after migrating explicit IDs
+SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1));
+SELECT setval(pg_get_serial_sequence('flights', 'id'), COALESCE((SELECT MAX(id) FROM flights), 1));
+SELECT setval(pg_get_serial_sequence('instructor_remarks', 'id'), COALESCE((SELECT MAX(id) FROM instructor_remarks), 1));

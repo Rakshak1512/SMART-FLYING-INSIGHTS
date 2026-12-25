@@ -583,8 +583,17 @@ class SupabaseRepository(DatabaseRepository):
         if login_method == "phone" and not phone_val:
             phone_val = identifier
         payload = {"login_method": login_method, "email": email_val, "phone": phone_val, **kwargs}
-        res = self.client.table("users").insert(payload).execute()
-        return self._row_to_user(res.data[0])
+        try:
+            res = self.client.table("users").insert(payload).execute()
+            return self._row_to_user(res.data[0])
+        except Exception as exc:
+            if "23505" in str(exc) and "users_pkey" in str(exc):
+                latest = self.client.table("users").select("id").order("id", desc=True).limit(1).execute()
+                next_id = (latest.data[0]["id"] if latest.data else 0) + 1
+                payload["id"] = next_id
+                res = self.client.table("users").insert(payload).execute()
+                return self._row_to_user(res.data[0])
+            raise
 
     def update_user(self, user_id: int, fields: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         mapped = dict(fields)
@@ -683,8 +692,16 @@ class SupabaseRepository(DatabaseRepository):
             "overall_index": m.get("overall_index", 0),
             "metrics_json": m,
         }
-        res = self.client.table("flights").insert(payload).execute()
-        return self._row_to_flight(res.data[0])
+        try:
+            res = self.client.table("flights").insert(payload).execute()
+            return self._row_to_flight(res.data[0])
+        except Exception as exc:
+            if "23505" in str(exc) and "flights_pkey" in str(exc):
+                latest = self.client.table("flights").select("id").order("id", desc=True).limit(1).execute()
+                payload["id"] = (latest.data[0]["id"] if latest.data else 0) + 1
+                res = self.client.table("flights").insert(payload).execute()
+                return self._row_to_flight(res.data[0])
+            raise
 
     def delete_flight(self, flight_id: int) -> bool:
         self.client.table("instructor_remarks").delete().eq("flight_id", flight_id).execute()
