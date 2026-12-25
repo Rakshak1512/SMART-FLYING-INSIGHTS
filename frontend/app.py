@@ -146,6 +146,28 @@ def register():
     stage = request.args.get("stage")
     if request.method == "POST":
         submit_type = request.form.get("submit_type", "request")
+        if submit_type == "resend":
+            pending = session.get("pending_registration")
+            if not pending:
+                flash("Please fill in your registration details first.")
+                return redirect(url_for("register"))
+            status, data = _api(
+                "POST",
+                "/api/auth/register",
+                json={
+                    "name": pending["name"],
+                    "email": pending["email"],
+                    "phone": pending["phone"],
+                    "password": pending["password"],
+                    "confirm_password": pending["password"],
+                },
+            )
+            if status != 200:
+                flash(data.get("error", "Could not resend verification OTP."))
+            else:
+                flash(f"A new 6-digit verification OTP has been sent to {pending['email']}.")
+            return redirect(url_for("register", stage="verify"))
+
         if submit_type == "verify":
             pending = session.get("pending_registration")
             if not pending:
@@ -252,6 +274,27 @@ def forgot_password():
             session.pop("reset_method", None)
             flash(data.get("message"))
             return redirect(url_for("forgot_password"))
+
+        if submit_type == "resend":
+            target = session.get("reset_target")
+            method = session.get("reset_method", "email")
+            if not target:
+                flash("Please start a password reset request first.")
+                return redirect(url_for("forgot_password"))
+            status, data = _api(
+                "POST",
+                "/api/auth/forgot-password/request",
+                json={
+                    "contact_type": method,
+                    "contact_value": target,
+                    "requester_ip": request.remote_addr or "unknown",
+                },
+            )
+            if status >= 400:
+                flash(data.get("error", "Could not resend reset code."))
+            else:
+                flash("A new reset code has been sent. Check your inbox (and spam folder).")
+            return redirect(url_for("forgot_password", stage="verify"))
 
         if submit_type == "verify":
             target = session.get("reset_target")

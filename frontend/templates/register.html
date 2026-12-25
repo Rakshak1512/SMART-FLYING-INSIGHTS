@@ -20,6 +20,11 @@
       <button type="submit" class="btn btn-primary btn-full">Verify & Create Account</button>
     </form>
 
+    <form method="post" class="auth-form" style="margin-top: 0.75rem;">
+      <input type="hidden" name="submit_type" value="resend">
+      <button type="submit" class="btn btn-secondary btn-full">Resend OTP</button>
+    </form>
+
     <div class="auth-links">
       <a href="{{ url_for('register') }}">Use a different email</a>
     </div>
