@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-home{% endblock %}
+{% block title %}Home — SMART FLYING INSIGHTS{% endblock %}
+{% block content %}
+
+<section id="home" class="home-hero">
+  <div class="home-copy">
+    <h1>Pilot Performance and Flight Debriefing Analytics Dashboard</h1>
+    <p class="home-tagline">Turn every flight into a learning opportunity.</p>
+    <p>
+      This dashboard helps student pilots review flight performance, compare routes,
+      monitor stability, and improve coaching decisions using clear aviation data.
+    </p>
+    <div class="cta-row">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+      <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+    </div>
+    <ul class="mini-list">
+      <li>Track flight trends in real time</li>
+      <li>Review coaching notes and insights</li>
+      <li>Compare flights with clear visual reports</li>
+    </ul>
+  </div>
+
+  <div class="home-panel">
+    <div class="score-card">
+      <span class="label">Your flight insights</span>
+      <strong>Fly. Review. Improve.</strong>
+      <small>Turn your own flight data into clear, useful feedback.</small>
+    </div>
+    <div class="mini-stat-grid">
+      <div>
+        <span>Routes</span>
+        <strong>Compare flight paths</strong>
+      </div>
+      <div>
+        <span>Performance</span>
+        <strong>Understand key metrics</strong>
+      </div>
+      <div>
+        <span>Debriefs</span>
+        <strong>Review coaching insights</strong>
+      </div>
+      <div>
+        <span>Progress</span>
+        <strong>Follow your trends</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="site-section">
+  <div class="section-heading">
+    <span class="hero-eyebrow">ABOUT US</span>
+    <h2>Built for student pilots who want actionable feedback.</h2>
+  </div>
+
+  <div class="feature-grid three-up">
+    <article class="feature-card">
+      <h3>Why we built this</h3>
+      <p>We designed a simple aviation dashboard to turn raw GPX tracks into clear performance summaries and debrief notes.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Who it helps</h3>
+      <p>Students, instructors, and flight schools can review patterns, progress, and route performance without drowning in raw data.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Our approach</h3>
+      <p>Every metric is explained in human language so the pilot can understand what happened and what to improve next.</p>
+    </article>
+  </div>
+</section>
+
+<section id="features" class="site-section alt-section">
+  <div class="section-heading">
+    <span class="hero-eyebrow">FEATURES</span>
+    <h2>Everything you need to improve your next sortie.</h2>
+  </div>
+
+  <div class="feature-grid four-up">
+    <article class="feature-card">
+      <h3>Flight Comparison</h3>
+      <p>Compare routes, speed, altitude control, and overall performance across multiple flights.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Reports and Trends</h3>
+      <p>See how metrics change over time with clean trend views and downloadable downline insight cards.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Instructor Notes</h3>
+      <p>Turn raw numbers into clear coaching comments that make debrief sessions more focused.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Upload GPX</h3>
+      <p>Import flight files and analyze performance without missing the details behind each route.</p>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="site-section">
+  <div class="section-heading">
+    <span class="hero-eyebrow">CONTACT US</span>
+    <h2>Let’s talk about your next training or coaching plan.</h2>
+  </div>
+
+  <div class="contact-card">
+    <div>
+      <p><strong>Email:</strong> hello@flightdebrief.app</p>
+      <p><strong>Phone:</strong> +91 8660234626</p>
+      <p><strong>Office:</strong> Flight Ops Center, Aviation Training Hub</p>
+    </div>
+    <a href="{{ url_for('register') }}" class="btn btn-primary">Start a free account</a>
+  </div>
+</section>
+
+{% endblock %}

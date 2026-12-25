@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-upload{% endblock %}
+{% block title %}Upload New Flight{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">ADD A RECORD</span>
+  <h1>Upload a new flight.</h1>
+  <p>Choose a timestamped GPX track to generate its flight debrief.</p>
+</section>
+
+<div class="panel upload-panel" style="max-width:560px;">
+  <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+    <label class="upload-label" for="gpx_file">
+      Select or drag &amp; drop a .gpx file from your computer
+    </label>
+    <div id="dropZone" class="upload-drop-zone" tabindex="0" role="button" aria-label="Choose or drop a GPX file">
+      <div id="dropLabel" class="upload-drop-label">Drag a .gpx file here, or click to choose</div>
+      <input type="file" id="gpx_file" name="gpx_file" accept=".gpx,application/gpx+xml,application/octet-stream,application/xml,text/xml" style="display:none;">
+    </div>
+    <div id="clientError" style="display:none; margin-top:12px; padding:10px 14px; background:rgba(178,58,58,0.08); border-left:3px solid var(--alert-red); color:var(--alert-red); font-size:13px;"></div>
+    <button type="submit" id="uploadBtn"
+      style="margin-top:18px; padding:12px 22px; background:var(--amber); color:var(--ink-navy); border:none; font-weight:700; font-size:14px; cursor:pointer;">
+      Upload &amp; Analyze
+    </button>
+    <div id="processingMsg" style="display:none; margin-top:14px; color:var(--amber); font-family:var(--font-mono); font-size:13px;">
+      Processing GPX file — extracting track points and computing metrics…
+    </div>
+  </form>
+</div>
+
+<script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('gpx_file');
+  const dropLabel = document.getElementById('dropLabel');
+  const form = document.getElementById('uploadForm');
+  const clientError = document.getElementById('clientError');
+
+  function showClientError(msg) {
+    clientError.textContent = msg;
+    clientError.style.display = 'block';
+  }
+  function clearClientError() {
+    clientError.style.display = 'none';
+    clientError.textContent = '';
+  }
+  function isGpxFile(file) {
+    return file && file.name.toLowerCase().endsWith('.gpx');
+  }
+  function handleChosenFile(file) {
+    if (!file) return;
+    if (!isGpxFile(file)) {
+      showClientError('"' + file.name + '" is not a .gpx file. Please choose a GPX flight-recording file.');
+      dropLabel.textContent = 'Drag a .gpx file here, or click to choose';
+      fileInput.value = '';
+      return;
+    }
+    clearClientError();
+    dropLabel.textContent = 'Selected: ' + file.name;
+  }
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length) handleChosenFile(fileInput.files[0]);
+  });
+  ['dragover', 'dragleave', 'drop'].forEach(evt => {
+    dropZone.addEventListener(evt, e => e.preventDefault());
+  });
+  dropZone.addEventListener('dragover', () => dropZone.style.borderColor = 'var(--amber)');
+  dropZone.addEventListener('dragleave', () => dropZone.style.borderColor = 'var(--hairline-strong)');
+  dropZone.addEventListener('drop', e => {
+    dropZone.style.borderColor = 'var(--hairline-strong)';
+    if (e.dataTransfer.files.length) {
+      const dropped = e.dataTransfer.files[0];
+      if (!isGpxFile(dropped)) {
+        showClientError('"' + dropped.name + '" is not a .gpx file. Please drop a GPX flight-recording file.');
+        return;
+      }
+      fileInput.files = e.dataTransfer.files;
+      handleChosenFile(dropped);
+    }
+  });
+  form.addEventListener('submit', (e) => {
+    if (!fileInput.files.length || !isGpxFile(fileInput.files[0])) {
+      e.preventDefault();
+      showClientError('Please choose a valid .gpx file before uploading.');
+      return;
+    }
+    document.getElementById('processingMsg').style.display = 'block';
+    document.getElementById('uploadBtn').disabled = true;
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#CFE8FA"/>
+    <stop offset="55%" stop-color="#E7F4FC"/>
+    <stop offset="100%" stop-color="#F7FBFE"/>
+    </linearGradient></defs>
+    <rect width="1600" height="1000" fill="url(#g5)"/><circle cx="1252" cy="208" r="34" fill="#FFFFFF" opacity="0.5"/><circle cx="1284" cy="189" r="42" fill="#FFFFFF" opacity="0.5"/><circle cx="1324" cy="195" r="37" fill="#FFFFFF" opacity="0.5"/><circle cx="1356" cy="210" r="29" fill="#FFFFFF" opacity="0.5"/><circle cx="1300" cy="218" r="48" fill="#FFFFFF" opacity="0.5"/><circle cx="134" cy="861" r="46" fill="#FFFFFF" opacity="0.5"/><circle cx="178" cy="835" r="57" fill="#FFFFFF" opacity="0.5"/><circle cx="233" cy="843" r="51" fill="#FFFFFF" opacity="0.5"/><circle cx="277" cy="863" r="40" fill="#FFFFFF" opacity="0.5"/><circle cx="200" cy="874" r="66" fill="#FFFFFF" opacity="0.5"/><path d="M 100 850 C 400 650, 600 900, 900 600 S 1300 350, 1500 200" stroke="#2B3A55" stroke-width="3" stroke-dasharray="4 14" fill="none" opacity="0.35"/><circle cx="100" cy="850" r="9" fill="#E8A33D" opacity="0.8"/><circle cx="900" cy="600" r="9" fill="#E8A33D" opacity="0.8"/><circle cx="1500" cy="200" r="9" fill="#E8A33D" opacity="0.8"/><g transform="translate(950,560) rotate(-35) scale(0.7)" opacity="0.92">
+    <path d="M0 0 L210 8 L232 16 L210 22 L120 26 L96 62 L74 62 L88 26 L18 24 L2 40 L-14 40 L-4 22 L-40 16 L-4 10 Z" fill="#2B3A55"/>
+    </g>
+    </svg>

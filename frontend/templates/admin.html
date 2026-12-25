@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-dashboard{% endblock %}
+{% block title %}Admin Dashboard — SMART FLYING INSIGHTS{% endblock %}
+{% block content %}
+
+<div class="admin-page">
+  <div class="hero">
+    <span class="hero-eyebrow">ADMIN PANEL</span>
+    <h1>System overview</h1>
+    <p>Monitor platform activity, user registrations, and flight coverage.</p>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <div class="stat-value">{{ total_users }}</div>
+      <div class="stat-label">Total users</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">{{ total_flights }}</div>
+      <div class="stat-label">Flights tracked</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">{{ total_hours }}</div>
+      <div class="stat-label">Hours logged</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">1</div>
+      <div class="stat-label">Admin account</div>
+    </div>
+  </div>
+
+  <div class="panel-row admin-panels">
+    <div class="panel">
+      <h2>Users</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email / Phone</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+            <tr>
+              <td>{{ user.name or 'Unnamed user' }}</td>
+              <td>{{ user.identifier }}</td>
+              <td>{% if user.is_admin %}Admin{% else %}User{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Quick actions</h2>
+      <div class="admin-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to dashboard</a>
+        <a href="{{ url_for('flights_list') }}" class="btn btn-secondary">View flights</a>
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary">Profile</a>
+      </div>
+      <div class="note">
+        Default admin credentials: <strong>admin@flightdebrief.app</strong> / <strong>admin123</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

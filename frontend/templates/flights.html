@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-flights{% endblock %}
+{% block title %}Flight History — SMART FLYING INSIGHTS{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">FLIGHT HISTORY · GPX TRACK ANALYSIS</span>
+  <h1>Flight history.</h1>
+  <p>Your uploaded GPX flights will appear here. Use <strong>+ Upload</strong> to add a flight.</p>
+</section>
+
+<section class="flight-grid">
+  {% for m in flights %}
+  <div class="flight-card">
+    <a href="{{ url_for('flight_detail', flight_id=m.id) }}" style="display:block; color:inherit; text-decoration:none;">
+      <div class="flight-card-top">
+        <div>
+          <h3>Flight {{ m.display_id }}</h3>
+        </div>
+        <div class="gauge-badge {% if m.overall_index >= 75 %}grade-a{% elif m.overall_index >= 55 %}grade-b{% else %}grade-c{% endif %}">
+          {{ m.overall_index|round(0, 'floor')|int }}
+        </div>
+      </div>
+      <div class="route-label">{{ m.plan.route_label if m.plan else 'Uploaded flight' }} · {{ m.start_time[:10] }}{% if m.is_upload %} · <span style="color:var(--signal-green-bright)">NEW UPLOAD</span>{% endif %}</div>
+
+      <div class="flight-card-metrics">
+        <div class="mini-metric">
+          <div class="v">{{ m.duration_hms }}</div>
+          <div class="l">Duration</div>
+        </div>
+        <div class="mini-metric">
+          <div class="v">{{ m.total_distance_km }} km</div>
+          <div class="l">Distance</div>
+        </div>
+        <div class="mini-metric">
+          <div class="v">{{ m.avg_speed_kmh }} km/h</div>
+          <div class="l">Avg speed</div>
+        </div>
+        <div class="mini-metric">
+          <div class="v">{{ m.overall_index }}</div>
+          <div class="l">Performance</div>
+        </div>
+        <div class="mini-metric">
+          <div class="v">{{ m.altitude_stability_score }}</div>
+          <div class="l">Stability</div>
+        </div>
+      </div>
+
+      <span class="flight-card-link">View full debrief →</span>
+    </a>
+    {% if m.is_upload %}
+    <form action="{{ url_for('delete_flight', flight_id=m.id) }}" method="post"
+          onsubmit="event.stopPropagation(); return confirm('Permanently delete Flight {{ m.display_id }} and all of its related data? This cannot be undone.');"
+          style="margin-top:12px; padding-top:12px; border-top:1px solid var(--hairline);">
+      <button type="submit"
+        style="padding:6px 12px; background:transparent; color:var(--alert-red); border:1px solid var(--alert-red); font-weight:600; font-size:12px; cursor:pointer;">
+        🗑 Delete Flight {{ m.display_id }}
+      </button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="note">No flights uploaded yet.</p>
+  {% endfor %}
+</section>
+
+{% endblock %}

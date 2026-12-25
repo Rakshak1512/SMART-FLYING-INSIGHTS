@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-flight-detail{% endblock %}
+{% block title %}Flight {{ m.display_id }} — Debrief{% endblock %}
+{% block content %}
+
+<div class="flight-header">
+  <div>
+    <span class="hero-eyebrow">FLIGHT {{ m.display_id }} · {{ m.start_time[:10] }}</span>
+    <h1>{{ m.plan.route_label if m.plan else 'Flight ' ~ m.display_id }}</h1>
+  </div>
+  <div class="flight-jump">
+    {% for fid in all_flights %}
+    <a href="{{ url_for('flight_detail', flight_id=fid) }}" class="{{ 'active' if fid == m.id else '' }}">F{{ flight_numbers[fid] }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+{% if m.is_upload %}
+<form action="{{ url_for('delete_flight', flight_id=m.id) }}" method="post"
+      onsubmit="return confirm('Permanently delete Flight {{ m.display_id }} and all of its related data (metrics, charts, comparisons, reports)? This cannot be undone.');"
+      style="margin-top:-6px; margin-bottom:18px;">
+  <button type="submit"
+    style="padding:8px 16px; background:transparent; color:var(--alert-red); border:1px solid var(--alert-red); font-weight:600; font-size:12.5px; cursor:pointer;">
+    🗑 Delete Flight {{ m.display_id }}
+  </button>
+  <span class="note" style="margin-left:10px;">This uploaded flight can be permanently deleted.</span>
+</form>
+{% endif %}
+
+<h2 style="color:var(--amber); font-family:var(--font-mono); font-size:13px; margin:28px 0 -6px;">A. FLIGHT SUMMARY</h2>
+<div class="readout-strip">
+  <div class="readout"><div class="val">{{ m.duration_hms }}</div><div class="lbl">Flight duration</div></div>
+  <div class="readout"><div class="val">{{ m.total_distance_km }}<span class="unit">km</span></div><div class="lbl">Total distance</div></div>
+  <div class="readout"><div class="val">{{ m.avg_speed_kmh }}<span class="unit">km/h</span></div><div class="lbl">Average speed</div></div>
+  <div class="readout"><div class="val">{{ m.max_speed_kmh }}<span class="unit">km/h</span></div><div class="lbl">Maximum speed</div></div>
+  <div class="readout"><div class="val">{{ m.min_alt_m }}–{{ m.max_alt_m }}<span class="unit">m</span></div><div class="lbl">Altitude range</div></div>
+  <div class="readout"><div class="val">{{ m.avg_alt_m }}<span class="unit">m</span></div><div class="lbl">Average altitude</div></div>
+</div>
+
+<h2 style="color:var(--amber); font-family:var(--font-mono); font-size:13px; margin:28px 0 -6px;">B. PERFORMANCE METRICS</h2>
+<div class="panel" style="margin-top:16px;">
+  <div class="scores-row">
+    <div class="score-gauge">
+      {{ gauge_svg(m.flight_stability_score, "green") }}
+      <div class="score-lbl">Flight Stability Score</div>
+    </div>
+    <div class="score-gauge">
+      {{ gauge_svg(m.speed_consistency_score, "amber") }}
+      <div class="score-lbl">Speed Consistency</div>
+    </div>
+    <div class="score-gauge">
+      {{ gauge_svg(m.altitude_stability_score, "green") }}
+      <div class="score-lbl">Altitude Consistency</div>
+    </div>
+    <div class="score-gauge">
+      {{ gauge_svg(m.overall_index, "amber", true) }}
+      <div class="score-lbl">Performance Index</div>
+    </div>
+  </div>
+</div>
+
+<h2 style="color:var(--amber); font-family:var(--font-mono); font-size:13px; margin:28px 0 -6px;">C. GPS ROUTE MAP</h2>
+<div class="panel" style="margin-top:16px;">
+  <div id="map"></div>
+</div>
+
+<div class="panel-row" style="margin-top:20px;">
+  <div class="panel">
+    <h2>D. Speed analysis</h2>
+    <div class="chart-wrap"><canvas id="speedChart"></canvas></div>
+  </div>
+  <div class="panel">
+    <h2>E. Altitude analysis</h2>
+    <div class="chart-wrap"><canvas id="altChart"></canvas></div>
+  </div>
+</div>
+
+<h2 style="color:var(--amber); font-family:var(--font-mono); font-size:13px; margin:28px 0 -6px;">F. CLIMB / DESCENT ANALYSIS</h2>
+<div class="panel" style="margin-top:16px;">
+  <div class="readout-strip" style="margin:0; grid-template-columns:repeat(4,1fr);">
+    <div class="readout"><div class="val">+{{ m.avg_climb_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Avg climb rate</div></div>
+    <div class="readout"><div class="val">{{ m.avg_descent_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Avg descent rate</div></div>
+    <div class="readout"><div class="val">+{{ m.max_climb_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Peak climb</div></div>
+    <div class="readout"><div class="val">{{ m.max_descent_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Peak descent</div></div>
+  </div>
+  <p class="note">Climb/descent rates are derived from altitude change over time between consecutive GPS points, smoothed to reduce GPS sensor jitter.</p>
+</div>
+
+<h2 style="color:var(--amber); font-family:var(--font-mono); font-size:13px; margin:28px 0 -6px;">G. AUTOMATED OBSERVATIONS</h2>
+<div class="debrief-box">
+  <span class="tag">OVERALL SUMMARY</span>
+  {{ m.insights.overall_summary }}
+</div>
+<div class="panel-row">
+  <div class="panel">
+    <h2>Positive observations</h2>
+    <ul style="margin:0; padding-left:20px; color:var(--text-mid); font-size:14px; line-height:1.7;">
+      {% for p in m.insights.positive_observations %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>Areas to review</h2>
+    <ul style="margin:0; padding-left:20px; color:var(--text-mid); font-size:14px; line-height:1.7;">
+      {% for a in m.insights.areas_to_review %}<li>{{ a }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+<div class="panel">
+  <h2>Stability, speed &amp; altitude observations</h2>
+  <ul style="margin:0; padding-left:20px; color:var(--text-mid); font-size:14px; line-height:1.7;">
+    <li>{{ m.insights.stability_observation }}</li>
+    <li>{{ m.insights.speed_observation }}</li>
+    <li>{{ m.insights.altitude_observation }}</li>
+  </ul>
+</div>
+
+{% if remark %}
+<div class="instructor-card">
+  <div class="instructor-avatar">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+    </svg>
+  </div>
+  <div>
+    <div class="instructor-meta">
+      <span class="instructor-name">{{ remark.instructor_name }}</span>
+      <span class="instructor-title">{{ remark.instructor_title }} · generic profile, demo purposes</span>
+    </div>
+    <div class="instructor-remark">{{ remark.remark }}</div>
+  </div>
+</div>
+{% endif %}
+
+{% if m.plan %}
+<div class="panel">
+  <h2>Flight plan vs. actual</h2>
+  <table class="plan-table">
+    <thead>
+      <tr><th>Metric</th><th>Planned</th><th>Actual (from GPX)</th><th>Difference</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Distance</td>
+        <td>{{ m.plan.planned_distance_km }} km</td>
+        <td>{{ m.total_distance_km }} km</td>
+        <td class="{{ 'delta-pos' if m.total_distance_km > m.plan.planned_distance_km else 'delta-neg' }}">
+          {{ (m.total_distance_km - m.plan.planned_distance_km)|round(1) }} km
+        </td>
+      </tr>
+      <tr>
+        <td>Cruise speed</td>
+        <td>{{ m.plan.planned_speed_kmh }} km/h</td>
+        <td>{{ m.avg_speed_kmh }} km/h</td>
+        <td class="{{ 'delta-pos' if m.avg_speed_kmh > m.plan.planned_speed_kmh else 'delta-neg' }}">
+          {{ (m.avg_speed_kmh - m.plan.planned_speed_kmh)|round(1) }} km/h
+        </td>
+      </tr>
+      <tr>
+        <td>Duration</td>
+        <td>{{ m.plan.planned_duration_hms }}</td>
+        <td>{{ m.duration_hms }}</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">
+    Planned figures are approximate values taken from the trainee pilot's paper flight-planning sheets,
+    used here only for illustrative comparison. Pilot name and aircraft registration from those sheets
+    have been intentionally excluded as confidential/identifying information.
+  </p>
+</div>
+{% endif %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  if (typeof Chart === "undefined") {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script>
+  const FLIGHT_DATA = {{ m|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/flight_detail.js') }}"></script>
+
+{% endblock %}

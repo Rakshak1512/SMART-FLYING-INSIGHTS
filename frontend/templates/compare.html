@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-compare{% endblock %}
+{% block title %}Compare Flights{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">SIDE-BY-SIDE</span>
+  <h1>Compare flights.</h1>
+</section>
+
+<div class="panel-row">
+  <div class="panel">
+    <h2>All flight routes overlaid</h2>
+    {% if flights %}
+    <div id="compareMap"></div>
+    {% else %}
+    <p class="note">Upload flights to compare routes.</p>
+    {% endif %}
+  </div>
+  <div class="panel">
+    <h2>Performance profile</h2>
+    {% if flights %}
+    <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
+    {% else %}
+    <p class="note">Upload flights to compare performance.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="panel compare-table-panel">
+  <h2>Flight comparison table</h2>
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Flight</th>
+          <th>Duration</th>
+          <th>Distance</th>
+          <th>Avg speed</th>
+          <th>Max speed</th>
+          <th>Alt range</th>
+          <th>Speed cons.</th>
+          <th>Alt stability</th>
+          <th>Overall index</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in flights %}
+        <tr>
+          <td><a href="{{ url_for('flight_detail', flight_id=m.id) }}">Flight {{ m.display_id }}</a></td>
+          <td class="num">{{ m.duration_hms }}</td>
+          <td class="num">{{ m.total_distance_km }} km</td>
+          <td class="num">{{ m.avg_speed_kmh }} km/h</td>
+          <td class="num">{{ m.max_speed_kmh }} km/h</td>
+          <td class="num">{{ m.min_alt_m }}–{{ m.max_alt_m }} m</td>
+          <td class="num {{ 'best' if m.speed_consistency_score == (flights|map(attribute='speed_consistency_score')|max) }}">{{ m.speed_consistency_score }}</td>
+          <td class="num {{ 'best' if m.altitude_stability_score == (flights|map(attribute='altitude_stability_score')|max) }}">{{ m.altitude_stability_score }}</td>
+          <td class="num {{ 'best' if m.overall_index == (flights|map(attribute='overall_index')|max) }}">{{ m.overall_index }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% if flights %}
+<script>
+  if (typeof Chart === "undefined") {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script>
+  const FLIGHTS_DATA = {{ flights|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endif %}
+
+{% endblock %}

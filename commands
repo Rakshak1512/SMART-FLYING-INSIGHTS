@@ -1,0 +1,16 @@
+# SMART FLYING INSIGHTS - Project Commands
+
+## 1. Install All Requirements (Backend + Frontend)
+python -m pip install -r backend/requirements.txt -r frontend/requirements.txt
+
+## 2. Run Backend & Frontend Together (All at a Time - Windows PowerShell)
+Start-Process python -ArgumentList "backend/app.py" -NoNewWindow; Start-Process python -ArgumentList "frontend/app.py" -NoNewWindow
+
+## 3. Run Backend & Frontend Together (All at a Time - One-liner CMD)
+start /b python backend/app.py && python frontend/app.py
+
+## 4. Run Backend Service Separately (http://127.0.0.1:5000)
+python backend/app.py
+
+## 5. Run Frontend Service Separately (http://127.0.0.1:3000)
+python frontend/app.py

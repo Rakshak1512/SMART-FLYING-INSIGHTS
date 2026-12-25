@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-dashboard{% endblock %}
+{% block title %}Dashboard — SMART FLYING INSIGHTS{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">DASHBOARD</span>
+  <h1>Welcome back, {{ current_user.name }}.</h1>
+  <p>Flight performance overview.</p>
+</section>
+
+<section class="stat-strip dashboard-stat-strip">
+  <div class="stat">
+    {% if total_flights %}<div class="stat-value">{{ total_flights }}</div>{% endif %}
+    <div class="stat-label">Total Flights</div>
+  </div>
+  <div class="stat">
+    {% if total_flights %}<div class="stat-value">{{ total_hours }}</div>{% endif %}
+    <div class="stat-label">Total Flight Hours</div>
+  </div>
+  <div class="stat">
+    {% if total_flights %}<div class="stat-value">{{ total_distance }}</div>{% endif %}
+    <div class="stat-label">Total Distance (km)</div>
+  </div>
+  <div class="stat">
+    {% if total_flights %}<div class="stat-value">{{ avg_perf_index }}</div>{% endif %}
+    <div class="stat-label">Avg Performance Index</div>
+  </div>
+  <div class="stat">
+    {% if total_flights %}<div class="stat-value">{{ avg_stability }}</div>{% endif %}
+    <div class="stat-label">Avg Stability Score</div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-reports{% endblock %}
+{% block title %}Report — Flight {{ m.display_id }}{% endblock %}
+{% block content %}
+
+<div class="flight-header">
+  <div>
+    <span class="hero-eyebrow">FLIGHT PERFORMANCE REPORT</span>
+    <h1>Flight {{ m.display_id }} — {{ m.plan.route_label if m.plan else 'Uploaded flight' }}</h1>
+  </div>
+  <div class="no-print">
+    <button id="downloadPdfBtn" type="button"
+      style="padding:10px 18px; background:var(--amber); color:var(--ink-navy); border:none; font-weight:700; font-size:13px; cursor:pointer;">
+      ⬇ Download as PDF
+    </button>
+  </div>
+</div>
+<p class="note no-print">Click "Download as PDF" to save this report directly as a PDF file.</p>
+
+<div class="panel">
+  <h2>Flight information</h2>
+  <div class="readout-strip" style="margin:0; grid-template-columns:repeat(3,1fr);">
+    <div class="readout"><div class="val">{{ m.start_time[:10] }}</div><div class="lbl">Date</div></div>
+    <div class="readout"><div class="val">{{ m.duration_hms }}</div><div class="lbl">Duration</div></div>
+    <div class="readout"><div class="val">{{ m.point_count }}</div><div class="lbl">GPS points</div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Summary metrics</h2>
+  <div class="readout-strip" style="margin:0;">
+    <div class="readout"><div class="val">{{ m.total_distance_km }}<span class="unit">km</span></div><div class="lbl">Distance</div></div>
+    <div class="readout"><div class="val">{{ m.avg_speed_kmh }}<span class="unit">km/h</span></div><div class="lbl">Avg speed</div></div>
+    <div class="readout"><div class="val">{{ m.max_speed_kmh }}<span class="unit">km/h</span></div><div class="lbl">Max speed</div></div>
+    <div class="readout"><div class="val">{{ m.min_alt_m }}–{{ m.max_alt_m }}<span class="unit">m</span></div><div class="lbl">Altitude range</div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Performance Index &amp; Stability Score</h2>
+  <div class="scores-row">
+    <div class="score-gauge">{{ gauge_svg(m.overall_index, "amber", true) }}<div class="score-lbl">Performance Index</div></div>
+    <div class="score-gauge">{{ gauge_svg(m.altitude_stability_score, "green") }}<div class="score-lbl">Altitude Stability</div></div>
+    <div class="score-gauge">{{ gauge_svg(m.flight_stability_score, "green") }}<div class="score-lbl">Flight Stability</div></div>
+    <div class="score-gauge">{{ gauge_svg(m.speed_consistency_score, "amber") }}<div class="score-lbl">Speed Consistency</div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>GPS route map</h2>
+  <div id="map"></div>
+</div>
+
+<div class="panel-row">
+  <div class="panel"><h2>Speed chart</h2><div class="chart-wrap"><canvas id="speedChart"></canvas></div></div>
+  <div class="panel"><h2>Altitude chart</h2><div class="chart-wrap"><canvas id="altChart"></canvas></div></div>
+</div>
+
+<div class="panel">
+  <h2>Climb / descent information</h2>
+  <div class="readout-strip" style="margin:0; grid-template-columns:repeat(4,1fr);">
+    <div class="readout"><div class="val">+{{ m.avg_climb_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Avg climb</div></div>
+    <div class="readout"><div class="val">{{ m.avg_descent_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Avg descent</div></div>
+    <div class="readout"><div class="val">+{{ m.max_climb_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Peak climb</div></div>
+    <div class="readout"><div class="val">{{ m.max_descent_rate_ms }}<span class="unit">m/s</span></div><div class="lbl">Peak descent</div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Automated observations</h2>
+  <p style="color:var(--text-mid); font-size:14px;">{{ m.insights.overall_summary }}</p>
+  <ul style="color:var(--text-mid); font-size:14px; line-height:1.7;">
+    {% for p in m.insights.positive_observations %}<li>{{ p }}</li>{% endfor %}
+    {% for a in m.insights.areas_to_review %}<li>{{ a }}</li>{% endfor %}
+  </ul>
+</div>
+
+<style>
+  @media print {
+    .no-print, .topbar, .sitefooter, .flight-jump { display: none !important; }
+    body { background: white; color: black; }
+    * { text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; filter: none !important; }
+    .panel, .readout, .stat, .score-gauge { border-color: #ccc !important; background: white !important; }
+    .val, h1, h2 { color: black !important; }
+  }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  if (typeof Chart === "undefined") {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script>
+  const FLIGHT_DATA = {{ m|tojson }};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/flight_detail.js') }}"></script>
+<script src="{{ url_for('static', filename='js/report_pdf.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}SMART FLYING INSIGHTS{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
+</head>
+<body class="{% block bodyclass %}bg-dashboard{% endblock %}">
+<header class="topbar">
+  <a href="{{ url_for('home') if not current_user else url_for('dashboard') }}" class="brand">
+    <span class="brand-mark">✈</span>
+    <span class="brand-text">
+      <span class="brand-title">SMART FLYING INSIGHTS</span>
+    </span>
+  </a>
+  <nav class="topnav">
+    {% if current_user %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('upload') }}">+ Upload</a>
+      <a href="{{ url_for('flights_list') }}">Flights</a>
+      <a href="{{ url_for('trends') }}">Trends</a>
+      <a href="{{ url_for('compare') }}">Compare</a>
+      <a href="{{ url_for('reports') }}">Reports</a>
+      {% if current_user.is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('profile') }}">Profile</a>
+    {% else %}
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('home') }}#about">About Us</a>
+      <a href="{{ url_for('home') }}#features">Features</a>
+      <a href="{{ url_for('home') }}#contact">Contact Us</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+  <div style="max-width:1180px; margin:18px auto 0; padding:0 32px;">
+    {% for msg in messages %}
+    {% if "demo reset code" not in msg|lower %}
+    <div class="debrief-box" style="border-left-color:#E8A33D; margin-top:0;">{{ msg }}</div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+<main>
+{% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/password_toggle.js') }}"></script>
+</body>
+</html>

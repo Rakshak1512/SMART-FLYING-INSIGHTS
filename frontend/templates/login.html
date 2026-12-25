@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-login{% endblock %}
+{% block title %}Login — SMART FLYING INSIGHTS{% endblock %}
+{% block content %}
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="hero-eyebrow">WELCOME BACK</span>
+      <h1>Sign in to SMART FLYING INSIGHTS</h1>
+      <p>Access your flights, coaching reports, and performance history.</p>
+    </div>
+
+    <form method="post" class="auth-form">
+      <label for="identifier">Email address</label>
+      <input id="identifier" name="identifier" type="email" placeholder="you@example.com" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter your password" required>
+
+      <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+      <a href="{{ url_for('register') }}">Create account</a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

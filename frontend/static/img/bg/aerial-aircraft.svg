@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#A6D6F6"/>
+    <stop offset="55%" stop-color="#D2EAFB"/>
+    <stop offset="100%" stop-color="#F3FAFF"/>
+    </linearGradient></defs>
+    <rect width="1600" height="1000" fill="url(#g9)"/><circle cx="330" cy="795" r="63" fill="#FFFFFF" opacity="0.8"/><circle cx="390" cy="759" r="78" fill="#FFFFFF" opacity="0.8"/><circle cx="465" cy="771" r="69" fill="#FFFFFF" opacity="0.8"/><circle cx="525" cy="798" r="54" fill="#FFFFFF" opacity="0.8"/><circle cx="420" cy="813" r="90" fill="#FFFFFF" opacity="0.8"/><circle cx="1122" cy="713" r="55" fill="#FFFFFF" opacity="0.75"/><circle cx="1174" cy="682" r="68" fill="#FFFFFF" opacity="0.75"/><circle cx="1239" cy="692" r="60" fill="#FFFFFF" opacity="0.75"/><circle cx="1291" cy="716" r="47" fill="#FFFFFF" opacity="0.75"/><circle cx="1200" cy="729" r="78" fill="#FFFFFF" opacity="0.75"/><g transform="translate(700,300) rotate(4) scale(1.7)" opacity="0.92">
+    <path d="M0 0 L210 8 L232 16 L210 22 L120 26 L96 62 L74 62 L88 26 L18 24 L2 40 L-14 40 L-4 22 L-40 16 L-4 10 Z" fill="#22314D"/>
+    </g><path d="M 60 320 C 252 310, 444 316, 700 310" stroke="#2B3A55" stroke-width="2.5" stroke-dasharray="2 10" fill="none" opacity="0.22"/>
+    </svg>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-trends{% endblock %}
+{% block title %}Performance Trends{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">TRENDS</span>
+  <h1>Performance trends across flights.</h1>
+  <p>Your uploaded flight trends will appear here.</p>
+</section>
+
+{% if flights %}
+<div class="panel-row">
+  <div class="panel">
+    <h2>Performance Index across flights</h2>
+    <div class="chart-wrap"><canvas id="perfChart"></canvas></div>
+  </div>
+  <div class="panel">
+    <h2>Stability Score across flights</h2>
+    <div class="chart-wrap"><canvas id="stabChart"></canvas></div>
+  </div>
+</div>
+
+<div class="panel-row">
+  <div class="panel">
+    <h2>Average speed across flights</h2>
+    <div class="chart-wrap"><canvas id="speedChart"></canvas></div>
+  </div>
+  <div class="panel">
+    <h2>Flight duration (minutes)</h2>
+    <div class="chart-wrap"><canvas id="durationChart"></canvas></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  if (typeof Chart === "undefined") {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script>
+  const SERIES = {{ series|tojson }};
+
+  function makeLine(canvasId, label, data, color) {
+    return new Chart(document.getElementById(canvasId), {
+      type: 'line',
+      data: {
+        labels: SERIES.labels,
+        datasets: [{ label: label, data: data, borderColor: color, backgroundColor: color + '33', tension: 0.3, fill: true }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: '#17223B', font: { size: 13, weight: 700 } }, grid: { color: 'rgba(23,34,59,0.24)' } },
+          y: { ticks: { color: '#17223B', font: { size: 13, weight: 700 } }, grid: { color: 'rgba(23,34,59,0.24)' } }
+        },
+        plugins: { legend: { labels: { color: '#16223B', font: { size: 13, weight: 700 } } } }
+      }
+    });
+  }
+
+  window.addEventListener('load', () => {
+    makeLine('perfChart', 'Overall Performance Index', SERIES.overall_index, '#E8A33D');
+    makeLine('stabChart', 'Stability Score', SERIES.stability, '#4FA48C');
+    makeLine('speedChart', 'Average Speed (km/h)', SERIES.avg_speed, '#6FCBB0');
+    makeLine('durationChart', 'Duration (min)', SERIES.duration_min, '#C24E4E');
+  });
+</script>
+{% else %}
+<div class="panel-row">
+  <div class="panel"><h2>Performance Index across flights</h2><p class="note">Upload flights to view your performance trend.</p></div>
+  <div class="panel"><h2>Stability Score across flights</h2><p class="note">Upload flights to view your stability trend.</p></div>
+</div>
+<div class="panel-row">
+  <div class="panel"><h2>Average speed across flights</h2><p class="note">Upload flights to view your speed trend.</p></div>
+  <div class="panel"><h2>Flight duration (minutes)</h2><p class="note">Upload flights to view your duration trend.</p></div>
+</div>
+{% endif %}
+
+{% endblock %}

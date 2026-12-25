@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-login{% endblock %}
+{% block title %}Confirm Logout{% endblock %}
+{% block content %}
+
+<div style="max-width:420px; margin:60px auto 0;">
+  <div class="hero" style="margin-bottom:24px; text-align:center;">
+    <span class="hero-eyebrow">CONFIRM IT'S YOU</span>
+    <h1 style="font-size:24px;">Confirm before logging out</h1>
+    <p>For security, please confirm your identity one more time before we end your session.</p>
+  </div>
+
+  <div class="panel">
+    {% if method == 'google' %}
+      <p style="color:var(--text-mid); font-size:14px; margin-bottom:16px;">
+        Sign in again with the same Google account to confirm.
+      </p>
+      <div id="g_id_onload"
+           data-client_id="{{ google_client_id }}"
+           data-callback="handleLogoutCredential"
+           data-auto_prompt="false">
+      </div>
+      <div class="g_id_signin" data-type="standard" data-width="100%" data-shape="rectangular"></div>
+      <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <script>
+        function handleLogoutCredential(response) {
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = "{{ url_for('logout_confirm_google') }}";
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = 'credential';
+          input.value = response.credential;
+          form.appendChild(input);
+          document.body.appendChild(form);
+          form.submit();
+        }
+      </script>
+    {% else %}
+      <p style="color:var(--text-mid); font-size:14px; margin-bottom:16px;">
+        Enter the OTP we just sent to confirm you want to log out.
+      </p>
+      <form action="{{ url_for('logout_confirm_phone') }}" method="post">
+        <input type="text" name="otp" maxlength="6" pattern="[0-9]{6}" required autofocus
+          style="width:100%; padding:12px; background:var(--panel-slate-2); border:1px solid var(--hairline-strong); color:var(--text-hi); font-family:var(--font-mono); font-size:18px; letter-spacing:6px; text-align:center; box-sizing:border-box;">
+        <button type="submit"
+          style="margin-top:14px; width:100%; padding:12px; background:var(--amber); color:var(--ink-navy); border:none; font-weight:700; font-size:14px; cursor:pointer;">
+          Confirm Logout
+        </button>
+      </form>
+    {% endif %}
+    <p class="note" style="margin-top:16px;"><a href="{{ url_for('dashboard') }}" style="color:var(--amber);">← Cancel, stay logged in</a></p>
+  </div>
+</div>
+
+{% endblock %}

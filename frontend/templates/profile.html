@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-profile{% endblock %}
+{% block title %}Profile — {{ user.name or 'Pilot' }}{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">PROFILE &amp; SETTINGS</span>
+  <h1>{{ user.name or 'Pilot Profile' }}</h1>
+  <p>{{ user.academic_info or 'No training info added yet.' }}</p>
+</section>
+
+<div class="panel-row">
+  <div class="panel">
+    <h2>Pilot profile</h2>
+    <table class="plan-table">
+      <tbody>
+        <tr><td>Pilot ID</td><td>PLT-{{ '%04d' % user.id }}</td></tr>
+        <tr><td>Name</td><td>{{ user.name or '—' }}</td></tr>
+        <tr><td>Gender</td><td>{{ user.gender or 'Not specified' }}</td></tr>
+        <tr><td>Training info</td><td>{{ user.academic_info or '—' }}</td></tr>
+        <tr><td>Signed in via</td><td>{{ 'Google Account' if user.login_method == 'google' else 'Phone Number' }} ({{ user.identifier }})</td></tr>
+        <tr><td>Account created</td><td>{{ user.created_at[:10] }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Training summary</h2>
+    <p class="note">Your flight summary will be available after you upload your own GPX files.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Account settings</h2>
+  <form method="post" class="auth-form" style="max-width:480px; margin-top:12px;">
+    <label for="recovery-phone">Recovery phone for SMS reset</label>
+    <input id="recovery-phone" name="phone" type="tel" value="{{ user.phone or '' }}" placeholder="+15551234567" autocomplete="tel" required>
+    <p class="note">Use international format with country code. You will receive password reset codes at this number.</p>
+    <button type="submit" class="btn btn-primary">Save recovery phone</button>
+  </form>
+  {% if user.login_method == 'phone' %}
+  <p class="note">
+    This account signs in using a phone number and OTP, not a password — there's no password to change.
+    To secure the account differently, you can switch to Google Sign-In instead by contacting the project owner.
+  </p>
+  {% else %}
+  <p class="note">
+    This account signs in using Google Sign-In. Your password is managed entirely by Google and is never seen
+    by this application — to change it, use your Google Account settings directly.
+  </p>
+  {% endif %}
+  <a href="{{ url_for('logout') }}" style="display:inline-block; margin-top:14px; padding:10px 20px; background:var(--alert-red); color:white; font-weight:700; font-size:13px; text-decoration:none;">
+    Logout
+  </a>
+</div>
+
+{% endblock %}

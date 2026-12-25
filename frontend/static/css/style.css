@@ -1,0 +1,2175 @@
+/* ============================================================
+   Design tokens — bright student-pilot aviation aesthetic
+   ============================================================ */
+:root {
+  --ink-navy: #17223B;
+  --panel-slate: rgba(255, 255, 255, 0.90);
+  --panel-slate-2: rgba(255, 255, 255, 0.97);
+  --parchment: #EDE6D6;
+  --parchment-dim: #D9D0BC;
+  --amber: #C9821A;
+  --amber-dim: #A66A14;
+  --signal-green: #2E8A72;
+  --signal-green-bright: #1F6E59;
+  --alert-red: #B23A3A;
+  --hairline: rgba(23, 34, 59, 0.12);
+  --hairline-strong: rgba(23, 34, 59, 0.22);
+  --text-hi: #16223B;
+  --text-mid: #3D4A66;
+  --text-dim: #62708F;
+
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: #DDEEFB;
+  background-image:
+    linear-gradient(180deg, rgba(12, 17, 29, 0.42), rgba(12, 17, 29, 0.58)),
+    var(--page-bg-image, url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=80"));
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center center;
+  background-size: cover, cover;
+  background-attachment: fixed, fixed;
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll, scroll;
+  }
+}
+
+body.bg-login {
+  --page-bg-image: url("/static/img/bg/public-flight-background.jpe");
+  background-color: #0d1724;
+}
+
+body.bg-home {
+  --page-bg-image: url("/static/img/bg/public-flight-background.jpe");
+  background-color: #0d1724;
+  background-image: none;
+  background-attachment: scroll;
+}
+
+body.bg-home main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.bg-register {
+  --page-bg-image: url("/static/img/bg/public-flight-background.jpe");
+  background-color: #0d1724;
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 20, 0.34), rgba(5, 10, 20, 0.50)),
+    var(--page-bg-image);
+}
+
+body.bg-profile-setup {
+  --page-bg-image: url("/static/img/bg/register-user-background.png");
+  background-color: #0d1724;
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 20, 0.30), rgba(5, 10, 20, 0.44)),
+    var(--page-bg-image);
+}
+
+body.bg-dashboard {
+  --page-bg-image: url("/static/img/bg/dashboard-cockpit-night-enhanced.png");
+  background-color: #111b2b;
+}
+
+body.bg-flights {
+  --page-bg-image: url("/static/img/bg/flights-user-background.png");
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(180deg, rgba(8, 17, 29, 0.38), rgba(8, 17, 29, 0.52)),
+    var(--page-bg-image);
+}
+
+body.bg-flight-detail {
+  --page-bg-image: url("https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=1800&q=80");
+  background-color: #101a29;
+}
+
+body.bg-compare {
+  --page-bg-image: url("/static/img/bg/compare-user-background.jpe");
+  background-color: #0d1828;
+  background-image:
+    linear-gradient(180deg, rgba(9, 17, 30, 0.28), rgba(9, 17, 30, 0.40)),
+    var(--page-bg-image);
+}
+
+body.bg-upload {
+  --page-bg-image: url("/static/img/bg/reports-training-aircraft-enhanced.png");
+  background-color: #0d1727;
+}
+
+body.bg-trends {
+  --page-bg-image: url("/static/img/bg/trends-flight-map-enhanced.png");
+  background-image:
+    linear-gradient(180deg, rgba(9, 17, 30, 0.30), rgba(9, 17, 30, 0.38)),
+    var(--page-bg-image);
+  background-color: #121d2d;
+}
+
+body.bg-profile {
+  --page-bg-image: url("/static/img/bg/profile-user-background.png");
+  background-color: #111d2b;
+  background-image:
+    linear-gradient(180deg, rgba(8, 16, 27, 0.38), rgba(8, 16, 27, 0.56)),
+    var(--page-bg-image);
+}
+
+body.bg-reports {
+  --page-bg-image: url("/static/img/bg/reports-user-background.png");
+  background-color: #0e1829;
+  background-image:
+    linear-gradient(180deg, rgba(8, 17, 29, 0.36), rgba(8, 17, 29, 0.48)),
+    var(--page-bg-image);
+}
+
+body.bg-upload {
+  background-image:
+    linear-gradient(180deg, rgba(9, 17, 30, 0.42), rgba(9, 17, 30, 0.50)),
+    var(--page-bg-image);
+}
+
+body.bg-upload .hero-eyebrow {
+  color: #FFD27A;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(10, 20, 38, 0.85);
+}
+
+body.bg-upload .hero h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(10, 20, 38, 0.9);
+}
+
+body.bg-upload .hero p {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  text-shadow: 0 1px 5px rgba(10, 20, 38, 0.9);
+}
+
+body.bg-upload .upload-panel {
+  margin-top: 52px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+body.bg-upload .upload-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #17223B;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+body.bg-upload .upload-drop-zone {
+  border: 2px dashed rgba(255, 255, 255, 0.88);
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  text-align: center;
+  cursor: pointer;
+}
+
+body.bg-upload .upload-drop-zone:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+body.bg-upload .upload-drop-label {
+  color: #17223B;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+a { color: inherit; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================================
+   Top bar
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-mark {
+  font-size: 22px;
+  color: var(--amber);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; max-width: 290px; }
+
+.brand-title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.topnav { display: flex; gap: 28px; }
+
+.topnav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-mid);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.topnav a:hover, .topnav a:focus-visible {
+  color: var(--text-hi);
+  border-color: var(--amber);
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 40px 32px 80px; }
+
+.sitefooter {
+  text-align: center;
+  padding: 28px 20px 40px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+/* ============================================================
+   Dashboard hero
+   ============================================================ */
+.hero {
+  margin-bottom: 40px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 12px;
+  max-width: 700px;
+  letter-spacing: -0.01em;
+}
+
+.hero p {
+  color: var(--text-mid);
+  max-width: 560px;
+  font-size: 15px;
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  margin-top: 28px;
+}
+
+.stat-strip .stat {
+  background: var(--panel-slate);
+  padding: 18px 20px;
+}
+
+.stat .stat-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.stat .stat-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+body.bg-dashboard .hero-eyebrow {
+  color: #FFD27A;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(10, 20, 38, 0.75);
+}
+
+body.bg-dashboard .hero h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(10, 20, 38, 0.8);
+}
+
+body.bg-dashboard .hero p {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-shadow: 0 1px 5px rgba(10, 20, 38, 0.8);
+}
+
+body.bg-dashboard .stat-strip {
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  background: rgba(8, 18, 32, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 10px;
+  margin-top: 88px;
+  overflow-x: auto;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+body.bg-dashboard .stat-strip .stat {
+  min-width: 0;
+  background: rgba(8, 18, 32, 0.32);
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+body.bg-dashboard .stat-strip .stat:last-child {
+  border-right: 0;
+}
+
+body.bg-dashboard .stat .stat-value {
+  color: #FFFFFF;
+  font-size: 27px;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-dashboard .stat .stat-label {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-dashboard .panel {
+  background: rgba(8, 18, 32, 0.44);
+  border-color: rgba(255, 255, 255, 0.58);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+body.bg-dashboard .panel h2,
+body.bg-dashboard .compare-table th,
+body.bg-dashboard .compare-table td,
+body.bg-dashboard .compare-table td.num,
+body.bg-dashboard .readout .val,
+body.bg-dashboard .readout .lbl {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-dashboard .panel h2 {
+  font-size: 16px;
+}
+
+body.bg-dashboard .compare-table th {
+  font-size: 13px;
+}
+
+body.bg-dashboard .compare-table td,
+body.bg-dashboard .compare-table td.num {
+  font-size: 14px;
+}
+
+body.bg-dashboard .readout-strip {
+  background: rgba(8, 18, 32, 0.18);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+body.bg-dashboard .readout {
+  background: rgba(8, 18, 32, 0.28);
+}
+
+body.bg-dashboard .readout .val {
+  font-size: 24px;
+}
+
+body.bg-dashboard .readout .lbl {
+  font-size: 13px;
+}
+
+body.bg-dashboard .compare-table th,
+body.bg-dashboard .compare-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+}
+
+body.bg-dashboard .compare-table tr:hover td {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+body.bg-dashboard .flight-card-link,
+body.bg-dashboard .panel a {
+  color: #FFD27A !important;
+  font-size: 14px !important;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-trends .hero-eyebrow {
+  color: #FFD27A;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(10, 20, 38, 0.75);
+}
+
+body.bg-trends .hero h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(10, 20, 38, 0.8);
+}
+
+body.bg-trends .hero p {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px rgba(10, 20, 38, 0.8);
+}
+
+body.bg-trends .panel {
+  background: rgba(255, 255, 255, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+body.bg-trends .panel h2 {
+  color: #17223B;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+body.bg-trends .panel .note {
+  color: #17223B;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.bg-reports .hero-eyebrow {
+  color: #FFE0A3;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-reports .hero h1,
+body.bg-reports .flight-header h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-reports .hero p,
+body.bg-reports .note {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-reports .panel {
+  background: rgba(8, 18, 32, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+body.bg-reports .panel h2,
+body.bg-reports .compare-table th,
+body.bg-reports .compare-table td,
+body.bg-reports .readout .val,
+body.bg-reports .readout .lbl,
+body.bg-reports .score-gauge .score-num,
+body.bg-reports .score-gauge .score-lbl {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-reports .panel h2 {
+  font-size: 17px;
+}
+
+body.bg-reports .compare-table th {
+  font-size: 14px;
+}
+
+body.bg-reports .compare-table td {
+  font-size: 15px;
+}
+
+body.bg-reports .compare-table th,
+body.bg-reports .compare-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.30);
+}
+
+body.bg-reports .compare-table tr:hover td {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+body.bg-reports .reports-list-board {
+  background: rgba(8, 18, 32, 0.24);
+  border-color: rgba(255, 255, 255, 0.48);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+body.bg-reports .reports-list-board .compare-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+body.bg-reports .reports-list-board .compare-table th,
+body.bg-reports .reports-list-board .compare-table td {
+  color: #FFFFFF;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+  overflow-wrap: anywhere;
+}
+
+body.bg-reports .reports-list-board .compare-table a {
+  color: #FFE0A3 !important;
+  font-size: 14px !important;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-reports .readout-strip {
+  background: rgba(8, 18, 32, 0.20);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+body.bg-reports .readout,
+body.bg-reports .score-gauge {
+  background: rgba(8, 18, 32, 0.24);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+body.bg-reports .readout .val {
+  font-size: 23px;
+}
+
+body.bg-reports .readout .lbl,
+body.bg-reports .score-gauge .score-lbl {
+  font-size: 13px;
+}
+
+body.bg-reports .panel > p,
+body.bg-reports .panel > ul {
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-reports .reports-list-board {
+  margin-top: 212px;
+}
+
+@media (max-width: 768px) {
+  body.bg-reports .reports-list-board {
+    margin-top: 152px;
+  }
+}
+
+body.bg-profile .hero-eyebrow {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-profile .hero h1,
+body.bg-profile .hero p {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 7px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-profile .hero p {
+  font-size: 16px;
+}
+
+body.bg-profile .panel {
+  background: rgba(8, 18, 32, 0.25);
+  border-color: rgba(255, 255, 255, 0.48);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+body.bg-profile .panel h2,
+body.bg-profile .plan-table td,
+body.bg-profile .panel .note,
+body.bg-profile .panel label {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-profile .panel h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+body.bg-profile .plan-table td {
+  font-size: 14px;
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+}
+
+body.bg-profile .panel .note {
+  font-size: 14px;
+}
+
+body.bg-profile .panel input {
+  background: rgba(8, 18, 32, 0.55);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+}
+
+body.bg-profile .panel input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ============================================================
+   Flight list — instrument-card grid
+   ============================================================ */
+body.bg-flights .hero-eyebrow {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-flights .hero h1,
+body.bg-flights .hero p {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 7px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-flights .hero p {
+  font-size: 16px;
+}
+
+body.bg-flights .flights-filters {
+  background: rgba(8, 18, 32, 0.28);
+  border-color: rgba(255, 255, 255, 0.48);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+body.bg-flights .flights-filters label {
+  color: #FFFFFF !important;
+  font-weight: 800;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-flights .flight-card {
+  background: rgba(8, 18, 32, 0.28);
+  border-color: rgba(255, 255, 255, 0.50);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+body.bg-flights .flight-card:hover {
+  background: rgba(8, 18, 32, 0.40);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+body.bg-flights .flight-card h3,
+body.bg-flights .flight-card .route-label,
+body.bg-flights .flight-card .mini-metric .v,
+body.bg-flights .flight-card .mini-metric .l {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-flights .flight-card h3 {
+  font-size: 20px;
+}
+
+body.bg-flights .flight-card .route-label {
+  font-size: 13px;
+}
+
+body.bg-flights .flight-card .mini-metric .v {
+  font-size: 16px;
+}
+
+body.bg-flights .flight-card .mini-metric .l {
+  font-size: 12px;
+}
+
+body.bg-flights .flight-card .flight-card-link {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-flights .flight-card .flight-card-metrics {
+  border-top-color: rgba(255, 255, 255, 0.38);
+}
+
+body.bg-flights .flight-card form {
+  border-top-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+body.bg-flights .note {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+.flight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.flight-card {
+  background: var(--panel-slate);
+  border: 1px solid var(--hairline);
+  padding: 22px 22px 20px;
+  position: relative;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.flight-card:hover {
+  border-color: var(--hairline-strong);
+  transform: translateY(-2px);
+}
+
+.flight-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.flight-card h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.flight-card .route-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+
+.gauge-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+  border: 3px solid var(--hairline-strong);
+}
+
+.grade-a { color: var(--signal-green-bright); border-color: var(--signal-green); }
+.grade-b { color: var(--amber); border-color: var(--amber-dim); }
+.grade-c { color: var(--alert-red); border-color: var(--alert-red); }
+
+.flight-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 10px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.mini-metric .v {
+  font-family: var(--font-mono);
+  color: var(--text-hi);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mini-metric .l {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.flight-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+/* ============================================================
+   Flight detail page
+   ============================================================ */
+.flight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.flight-header h1 { margin: 0; font-size: 30px; }
+
+.flight-jump {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.flight-jump a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  color: var(--text-mid);
+}
+
+.flight-jump a.active {
+  color: var(--ink-navy);
+  background: var(--amber);
+  border-color: var(--amber);
+  font-weight: 700;
+}
+
+.readout-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  margin: 28px 0;
+}
+
+.readout {
+  background: var(--panel-slate);
+  padding: 18px 16px;
+}
+
+.readout .val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-hi);
+}
+
+.readout .unit {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-left: 3px;
+  font-weight: 400;
+}
+
+.readout .lbl {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.panel-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .panel-row { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--panel-slate);
+  border: 1px solid var(--hairline);
+  padding: 20px 22px 24px;
+}
+
+.panel h2 {
+  font-size: 14px;
+  text-transform: none;
+  color: var(--text-mid);
+  margin: 0 0 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+#map, #compareMap {
+  height: 340px;
+  width: 100%;
+  border: 1px solid var(--hairline);
+  filter: saturate(0.9) brightness(0.95);
+}
+
+.chart-wrap { height: 260px; }
+
+.scores-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.score-gauge {
+  background: var(--panel-slate);
+  border: 1px solid var(--hairline);
+  padding: 20px 14px;
+  text-align: center;
+}
+
+.score-gauge svg { display: block; margin: 0 auto 10px; }
+
+.score-gauge .score-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.score-gauge .score-lbl {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.debrief-box {
+  background: var(--panel-slate);
+  border-left: 3px solid var(--amber);
+  padding: 20px 22px;
+  margin: 20px 0;
+  color: var(--text-hi);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.debrief-box .tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Instructor remarks */
+.instructor-card {
+  display: flex;
+  gap: 16px;
+  background: var(--panel-slate);
+  border: 1px solid var(--hairline);
+  padding: 20px 22px;
+  margin: 20px 0;
+  align-items: flex-start;
+}
+
+.instructor-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--panel-slate-2);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.instructor-meta { display: flex; flex-direction: column; margin-bottom: 6px; }
+.instructor-name { font-weight: 700; font-size: 14px; }
+.instructor-title { font-size: 12px; color: var(--text-dim); }
+.instructor-remark { color: var(--text-mid); font-size: 14.5px; line-height: 1.6; }
+
+/* Flight plan vs actual */
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.plan-table th, .plan-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.plan-table th {
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.plan-table .delta-pos { color: var(--alert-red); }
+.plan-table .delta-neg { color: var(--signal-green-bright); }
+
+.note {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Compare page
+   ============================================================ */
+.compare-table-wrap { overflow-x: auto; }
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.compare-table th, .compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.compare-table th {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.compare-table td.num { font-family: var(--font-mono); }
+
+.compare-table tr:hover td { background: rgba(23, 34, 59, 0.04); }
+
+.best { color: var(--signal-green-bright); font-weight: 700; }
+
+.leaflet-container { background: var(--panel-slate) !important; }
+
+body.bg-compare .hero-eyebrow {
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(10, 20, 38, 0.7);
+}
+
+body.bg-compare .hero h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(10, 20, 38, 0.8);
+}
+
+body.bg-compare .hero p {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px rgba(10, 20, 38, 0.8);
+}
+
+body.bg-compare .panel,
+body.bg-compare .debrief-box,
+body.bg-compare .instructor-card {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 8px 24px rgba(7, 15, 28, 0.18);
+}
+
+body.bg-compare .readout-strip {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.40);
+}
+
+body.bg-compare .readout {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+body.bg-compare .score-gauge {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+body.bg-compare .panel h2 {
+  color: #17223B;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+body.bg-compare .panel .note,
+body.bg-compare .debrief-box,
+body.bg-compare .debrief-box li {
+  color: #17223B;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.bg-compare .compare-table th,
+body.bg-compare .compare-table td {
+  color: #17223B;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+body.bg-compare .flight-header h1,
+body.bg-compare .flight-header .hero-eyebrow,
+body.bg-compare .readout .val,
+body.bg-compare .score-gauge .score-num,
+body.bg-compare .debrief-box,
+body.bg-compare .instructor-name,
+body.bg-compare .instructor-remark,
+body.bg-compare .plan-table td,
+body.bg-compare main > h2 {
+  font-weight: 800;
+}
+
+body.bg-compare .flight-header h1 {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.60);
+}
+
+body.bg-compare .readout .lbl,
+body.bg-compare .readout .unit,
+body.bg-compare .score-gauge .score-lbl,
+body.bg-compare .panel li,
+body.bg-compare .note,
+body.bg-compare .instructor-title,
+body.bg-compare .plan-table th {
+  font-weight: 700;
+}
+
+body.bg-compare .readout .val,
+body.bg-compare .readout .lbl,
+body.bg-compare .score-gauge .score-lbl,
+body.bg-compare .debrief-box,
+body.bg-compare .panel li,
+body.bg-compare .instructor-name,
+body.bg-compare .instructor-title,
+body.bg-compare .instructor-remark,
+body.bg-compare .plan-table th,
+body.bg-compare .plan-table td {
+  color: #17223B;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.78);
+}
+
+body.bg-compare .compare-table th {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+body.bg-compare .compare-table td a {
+  font-weight: 800;
+}
+
+body.bg-compare .panel.compare-table-panel {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.56);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 10px 28px rgba(7, 15, 28, 0.16);
+}
+
+body.bg-compare .compare-table-panel h2 {
+  color: #101B30;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+body.bg-compare .compare-table-panel .compare-table th {
+  color: #263651;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: none;
+  border-bottom-color: rgba(16, 27, 48, 0.24);
+}
+
+body.bg-compare .compare-table-panel .compare-table td {
+  color: #101B30;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: none;
+  border-bottom-color: rgba(16, 27, 48, 0.18);
+}
+
+body.bg-compare .compare-table-panel .compare-table tr:hover td {
+  background: rgba(23, 34, 59, 0.08);
+}
+
+body.bg-compare .debrief-box .tag {
+  font-weight: 800;
+}
+
+body.bg-flight-detail .panel,
+body.bg-flight-detail .debrief-box,
+body.bg-flight-detail .instructor-card {
+  background: rgba(8, 18, 32, 0.52);
+  border-color: rgba(255, 255, 255, 0.56);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(7, 15, 28, 0.28);
+}
+
+body.bg-flight-detail .readout-strip {
+  background: rgba(8, 18, 32, 0.46);
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+body.bg-flight-detail .readout {
+  background: rgba(8, 18, 32, 0.32);
+}
+
+body.bg-flight-detail .score-gauge {
+  background: rgba(8, 18, 32, 0.34);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+body.bg-flight-detail .flight-header h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-flight-detail .flight-header .hero-eyebrow {
+  color: #FFD27A;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-flight-detail main > h2,
+body.bg-flight-detail .panel h2 {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-flight-detail .readout .val,
+body.bg-flight-detail .score-gauge .score-num,
+body.bg-flight-detail .debrief-box,
+body.bg-flight-detail .instructor-name,
+body.bg-flight-detail .instructor-remark,
+body.bg-flight-detail .plan-table td {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-flight-detail .readout .lbl,
+body.bg-flight-detail .readout .unit,
+body.bg-flight-detail .score-gauge .score-lbl,
+body.bg-flight-detail .panel li,
+body.bg-flight-detail .note,
+body.bg-flight-detail .instructor-title,
+body.bg-flight-detail .plan-table th {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-flight-detail .debrief-box .tag {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-flight-detail .flight-jump a {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+body.bg-flight-detail form button {
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.admin-page {
+  padding-top: 8px;
+}
+
+.admin-panels {
+  margin-top: 28px;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.admin-table th {
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.admin-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Public landing page + auth screens
+   ============================================================ */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  padding: 32px 0 12px;
+}
+
+.home-copy h1 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.08;
+  margin: 0 0 18px;
+  letter-spacing: -0.04em;
+}
+
+.home-copy p {
+  max-width: 620px;
+  color: var(--text-mid);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.home-copy .home-tagline {
+  font-size: 18px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--amber), #E3A642);
+  color: var(--ink-navy);
+  box-shadow: 0 10px 24px rgba(201, 130, 26, 0.2);
+}
+
+.btn-secondary {
+  background: rgba(23, 34, 59, 0.06);
+  color: var(--text-hi);
+  border: 1px solid var(--hairline-strong);
+}
+
+.btn-full { width: 100%; }
+
+.mini-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  color: var(--text-mid);
+  font-size: 14px;
+}
+
+.mini-list li::before {
+  content: "✓";
+  color: var(--signal-green);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.home-panel {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 20px 42px rgba(23, 34, 59, 0.08);
+}
+
+.score-card {
+  background: linear-gradient(135deg, #1f2c4d, #10213f);
+  color: white;
+  border-radius: 18px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.score-card .label {
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.score-card strong {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.score-card small {
+  color: rgba(255,255,255,0.8);
+}
+
+.mini-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+.mini-stat-grid div {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.mini-stat-grid span {
+  display: block;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mini-stat-grid strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+.site-section {
+  padding: 52px 0 10px;
+}
+
+.alt-section {
+  background: rgba(255,255,255,0.12);
+  border-radius: 22px;
+  padding-left: 24px;
+  padding-right: 24px;
+  margin-top: 40px;
+}
+
+body.bg-home #home,
+body.bg-home #about,
+body.bg-home #features,
+body.bg-home #contact {
+  padding-left: max(32px, calc((100vw - 1180px) / 2 + 32px));
+  padding-right: max(32px, calc((100vw - 1180px) / 2 + 32px));
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 20, 0.18), rgba(5, 10, 20, 0.28)),
+    var(--page-bg-image);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body.bg-home #features {
+  padding-left: calc(max(32px, (100vw - 1180px) / 2 + 32px) + 24px);
+  padding-right: calc(max(32px, (100vw - 1180px) / 2 + 32px) + 24px);
+  margin-top: 0;
+  border-radius: 0;
+}
+
+body.bg-home .home-copy h1 {
+  color: #FFD166;
+  font-weight: 800;
+  text-shadow:
+    0 2px 2px rgba(0, 0, 0, 0.98),
+    0 4px 14px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-home .home-copy p,
+body.bg-home .home-copy .mini-list {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-home .home-copy .btn-secondary {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-home .section-heading .hero-eyebrow {
+  color: #FFD166;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-home .section-heading h2 {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-shadow: 0 2px 7px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-home .home-panel,
+body.bg-home .feature-card,
+body.bg-home .contact-card {
+  background: rgba(8, 18, 32, 0.14);
+  border-color: rgba(255, 255, 255, 0.52);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+body.bg-home .score-card,
+body.bg-home .mini-stat-grid div {
+  background: rgba(8, 18, 32, 0.24);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+body.bg-home .feature-card h3,
+body.bg-home .feature-card p,
+body.bg-home .contact-card p,
+body.bg-home .mini-stat-grid span,
+body.bg-home .mini-stat-grid strong {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-home .feature-card h3,
+body.bg-home .mini-stat-grid strong,
+body.bg-home .contact-card p strong {
+  font-weight: 800;
+}
+
+body.bg-home .score-card .label,
+body.bg-home .score-card strong,
+body.bg-home .score-card small {
+  color: #FFFFFF;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: clamp(26px, 3vw, 40px);
+  margin: 8px 0 0;
+  line-height: 1.2;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.three-up { grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+.four-up { grid-template-columns: repeat(4, minmax(200px, 1fr)); }
+
+.feature-card,
+.contact-card,
+.auth-card {
+  background: rgba(255,255,255,0.84);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  box-shadow: 0 18px 30px rgba(23,34,59,0.05);
+}
+
+.feature-card {
+  padding: 22px 20px;
+}
+
+.feature-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.feature-card p,
+.contact-card p {
+  margin: 0;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.contact-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+}
+
+.auth-shell {
+  max-width: 520px;
+  margin: 40px auto 0;
+}
+
+.auth-card {
+  padding: 28px 28px 24px;
+}
+
+body.bg-login .auth-card {
+  background: rgba(7, 15, 28, 0.16);
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.20);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+body.bg-login .auth-header .hero-eyebrow {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-login .auth-header h1,
+body.bg-login .auth-header p,
+body.bg-login .auth-form label {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-login .auth-header h1 {
+  font-weight: 800;
+}
+
+body.bg-login .auth-links a {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+.auth-header {
+  margin-bottom: 18px;
+}
+
+.auth-header h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.15;
+}
+
+.auth-header p {
+  color: var(--text-mid);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-form label {
+  font-weight: 600;
+  color: var(--text-mid);
+  font-size: 13px;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(255,255,255,0.9);
+  color: var(--text-hi);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  padding-right: 48px !important;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-mid);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: rgba(23, 34, 59, 0.08);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.password-toggle .eye-slash {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .eye-slash {
+  display: block;
+}
+
+body.bg-register .password-toggle {
+  color: #FFFFFF;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  outline: 2px solid rgba(201, 130, 26, 0.2);
+  border-color: rgba(201, 130, 26, 0.6);
+}
+
+body.bg-register .auth-card {
+  background: rgba(7, 15, 28, 0.48);
+  border-color: rgba(255, 255, 255, 0.54);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+body.bg-register .auth-header .hero-eyebrow {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-register .auth-header h1,
+body.bg-register .auth-header p,
+body.bg-register .auth-form label {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-register .auth-header h1 {
+  font-weight: 800;
+}
+
+body.bg-register .auth-form input {
+  background: rgba(7, 15, 28, 0.72);
+  border-color: rgba(255, 255, 255, 0.58);
+  color: #FFFFFF;
+}
+
+body.bg-register .auth-form input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+body.bg-register .auth-links a {
+  color: #FFE0A3;
+  font-weight: 800;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+
+body.bg-profile-setup .hero-eyebrow,
+body.bg-profile-setup .hero h1,
+body.bg-profile-setup .hero p,
+body.bg-profile-setup .panel label {
+  color: #FFFFFF !important;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98);
+}
+
+body.bg-profile-setup .hero-eyebrow {
+  color: #FFE0A3 !important;
+}
+
+body.bg-profile-setup .panel {
+  background: rgba(8, 18, 32, 0.18);
+  border-color: rgba(255, 255, 255, 0.56);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20);
+}
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 24px 0 18px;
+  color: var(--text-dim);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+.divider span {
+  position: relative;
+  display: inline-block;
+  background: rgba(255,255,255,0.96);
+  padding: 0 10px;
+}
+
+.alt-auth {
+  display: grid;
+  gap: 16px;
+}
+
+.inline-otp-form {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .home-hero,
+  .three-up,
+  .four-up,
+  .contact-card {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .home-copy h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .topnav {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .cta-row,
+  .auth-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-section {
+    padding-top: 32px;
+  }
+}
+
+
+/* =====================================================================
+   PAGE BACKGROUNDS (custom)
+   PUBLIC pages  -> plane photo : static/img/bg/home-plane-wide.jpg
+   APP pages     -> cockpit photo: static/img/bg/app-jet-wide.jpg
+   Each page below has its own rule, so any one can be changed separately.
+   ===================================================================== */
+
+/* ---------- PUBLIC: Login ---------- */
+body.bg-login {
+  --page-bg-image: url("/static/img/bg/home-plane-wide.jpg");
+  background-color: #0d1724;
+  background-image: linear-gradient(180deg, rgba(8, 14, 26, 0.40), rgba(8, 14, 26, 0.56)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- PUBLIC: Register ---------- */
+body.bg-register {
+  --page-bg-image: url("/static/img/bg/home-plane-wide.jpg");
+  background-color: #0d1724;
+  background-image: linear-gradient(180deg, rgba(8, 14, 26, 0.40), rgba(8, 14, 26, 0.56)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- PUBLIC: Home / About Us / Features / Contact Us ---------- */
+body.bg-home {
+  --page-bg-image: url("/static/img/bg/home-plane-wide.jpg");
+  background-color: #0d1724;
+}
+
+body.bg-home #home {
+  background-image: linear-gradient(180deg, rgba(8, 14, 26, 0.40), rgba(8, 14, 26, 0.56)), url("/static/img/bg/home-plane-wide.jpg");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body.bg-home #about {
+  background-image: linear-gradient(180deg, rgba(8, 14, 26, 0.40), rgba(8, 14, 26, 0.56)), url("/static/img/bg/home-plane-wide.jpg");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body.bg-home #features {
+  background-image: linear-gradient(180deg, rgba(8, 14, 26, 0.40), rgba(8, 14, 26, 0.56)), url("/static/img/bg/home-plane-wide.jpg");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+body.bg-home #contact {
+  background-image: linear-gradient(180deg, rgba(8, 14, 26, 0.40), rgba(8, 14, 26, 0.56)), url("/static/img/bg/home-plane-wide.jpg");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Dashboard ---------- */
+body.bg-dashboard {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #111b2b;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Upload Flights ---------- */
+body.bg-upload {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #0d1727;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Flights (history) ---------- */
+body.bg-flights {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #0f172a;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Flight detail ---------- */
+body.bg-flight-detail {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #101a29;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Trends ---------- */
+body.bg-trends {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #121d2d;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Compare ---------- */
+body.bg-compare {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #0d1828;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Reports ---------- */
+body.bg-reports {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #0e1829;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- APP: Profile ---------- */
+body.bg-profile {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #111d2b;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+
+/* ---------- Readable cards on the jet background (Upload / Trends / Compare) ---------- */
+body.bg-upload .upload-panel,
+body.bg-trends .panel,
+body.bg-compare .panel,
+body.bg-compare .debrief-box,
+body.bg-compare .instructor-card,
+body.bg-compare .panel.compare-table-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+body.bg-upload .upload-drop-zone {
+  border-color: rgba(23, 34, 59, 0.55);
+  background: rgba(23, 34, 59, 0.05);
+}
+
+body.bg-upload .upload-label,
+body.bg-upload .upload-drop-label,
+body.bg-trends .panel h2,
+body.bg-trends .panel .note,
+body.bg-compare .panel h2,
+body.bg-compare .panel .note {
+  text-shadow: none;
+}
+
+
+/* ---------- APP: Profile setup (shown once after registering) ---------- */
+body.bg-profile-setup {
+  --page-bg-image: url("/static/img/bg/app-jet-wide.jpg");
+  background-color: #111d2b;
+  background-image: linear-gradient(180deg, rgba(8, 18, 38, 0.20), rgba(8, 18, 38, 0.38)), var(--page-bg-image);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+
+/* =====================================================================
+   PUBLIC PAGE BACKGROUND FIX
+   One fixed, full-viewport photo shared by Home / About Us / Features /
+   Contact Us / Login / Register. The photo is no longer re-stretched
+   inside every tall section, so it stays sharp and is not over-zoomed.
+   ===================================================================== */
+body.bg-home,
+body.bg-login,
+body.bg-register {
+  background-color: #0d1724;
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 26, 0.22), rgba(8, 14, 26, 0.36)),
+    url("/static/img/bg/home-plane-wide.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center center, center center;
+  background-size: 100% 100%, cover;
+  background-attachment: fixed, fixed;
+}
+
+/* Sections become transparent so the single photo shows through */
+body.bg-home #home,
+body.bg-home #about,
+body.bg-home #features,
+body.bg-home #contact {
+  background-image: none;
+  background-color: transparent;
+}
+
+/* Phones/tablets: fixed backgrounds are unreliable, keep photo whole */
+@media (max-width: 900px) {
+  body.bg-home,
+  body.bg-login,
+  body.bg-register {
+    background-attachment: scroll, scroll;
+    background-size: 100% 100%, cover;
+    background-position: center top, 60% center;
+  }
+}

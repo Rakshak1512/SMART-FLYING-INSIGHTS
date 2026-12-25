@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-reports{% endblock %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="hero-eyebrow">REPORTS</span>
+  <h1>Flight performance reports.</h1>
+</section>
+
+<div class="panel reports-list-board">
+  <p class="note">One click downloads a single PDF with your profile, trends, flight comparison and every flight's details and graphs.</p>
+  <button type="button" id="downloadFullBtn" class="report-dl-btn" style="margin-bottom:14px;">⬇ Download full report (PDF)</button>
+  <table class="compare-table">
+    <thead><tr><th>Flight</th><th>Date</th><th>Performance Index</th><th>Report</th></tr></thead>
+    <tbody>
+      {% for f in flights %}
+      <tr>
+        <td>Flight {{ f.display_id }}</td>
+        <td class="num">{{ f.start_time[:10] }}</td>
+        <td class="num">{{ f.overall_index }}</td>
+        <td><button type="button" class="report-dl-btn"
+            data-url="{{ url_for('api_flight', flight_id=f.id) }}"
+            data-display="{{ f.display_id }}">⬇ Download</button></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .report-dl-btn {
+    padding: 9px 18px; background: var(--amber); color: var(--ink-navy);
+    border: none; font-weight: 800; font-size: 13px; cursor: pointer; text-shadow: none;
+  }
+  .report-dl-btn:hover { filter: brightness(1.08); }
+  .report-dl-btn:disabled { opacity: .7; cursor: wait; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  if (typeof Chart === "undefined") {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/report_pdf.js') }}"></script>
+
+{% endblock %}
